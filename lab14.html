@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quiz App</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+  }
+
+  .container {
+    width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .progress {
+    margin-bottom: 20px;
+    color: #555;
+  }
+
+  .question {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .option {
+    display: block;
+    padding: 15px;
+    margin: 10px 0;
+    background: #eee;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: #ddd;
+  }
+
+  input[type="radio"] {
+    margin-right: 10px;
+  }
+
+  .btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  .btn:hover {
+    background: #218838;
+  }
+
+  .result {
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>HTML Quiz</h1>
+  <div class="progress" id="progress"></div>
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <button class="btn" onclick="nextQuestion()">Next ➤</button>
+</div>
+
+<script>
+const quizData = [
+{
+    question: "What does HTML stand for?",
+    options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks Text Mark Language", "None"],
+    answer: "Hyper Text Markup Language"
+  },
+  
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  let q = quizData[current];
+
+  document.getElementById("progress").innerText =
+    `Question ${current + 1} of ${quizData.length}`;
+
+  document.getElementById("question").innerText = q.question;
+
+  let optionsHTML = "";
+  q.options.forEach(opt => {
+    optionsHTML += `
+      <label class="option">
+        <input type="radio" name="answer" value="${opt}">
+        ${opt}
+      </label>
+    `;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function nextQuestion() {
+  let selected = document.querySelector('input[name="answer"]:checked');
+
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  if (selected.value === quizData[current].answer) {
+    score++;
+  }
+
+  current++;
+
+  if (current < quizData.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.querySelector(".container").innerHTML = `
+    <div class="result">
+      <h1>Quiz Completed 🎉</h1>
+      <h2>Your Score: ${score} / ${quizData.length}</h2>
+      <button class="btn" onclick="location.reload()">Restart</button>
+    </div>
+  `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
